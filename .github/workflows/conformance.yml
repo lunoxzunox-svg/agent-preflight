@@ -1,0 +1,55 @@
+name: Conformance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Check out the conformance checker
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          path: checker
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run conformance checker
+        id: checker
+        continue-on-error: true
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          set -o pipefail
+          node checker/conformance/check_site.mjs https://open-agentic-web-lunox3.vercel.app/ --scripted-only 2>&1 | tee conformance.log
+
+      - name: Show conformance log
+        if: always()
+        run: cat conformance.log
+
+      - name: Upload conformance log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-log
+          path: conformance.log
+          if-no-files-found: warn
+
+      - name: Fail if the checker failed
+        if: steps.checker.outcome == 'failure'
+        run: exit 1

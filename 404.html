@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found — Agent Preflight</title>
+<meta name="description" content="Agent Preflight v50 — this route is not in the registry.">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;})();
+</script>
+<style>
+:root{color-scheme:light;--bg:#f7f7fb;--fg:#171725;--muted:#45455a;--brand:#4f46e5}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d0d17;--fg:#f4f4f8;--muted:#c6c6d4}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d0d17;--fg:#f4f4f8;--muted:#c6c6d4}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:4rem 1.5rem}.brand{display:flex;align-items:center;gap:.65rem;font-weight:700}
+.mark{width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:.6rem;background:var(--brand);color:#fff;font-weight:800}
+h1{margin:3rem 0 1rem;font-size:2.25rem;line-height:1.15}p{color:var(--muted)}a{color:var(--brand)}footer{margin-top:3rem;color:var(--muted);font-size:.875rem}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><span class="mark" aria-hidden="true">A✓</span><span>Agent Preflight</span></div>
+<h1>404 — agent not found</h1>
+<p>This route is not in the registry.</p>
+<p><a href="/">← Back to Agent Preflight</a></p>
+<footer>Agent Preflight v50 · The trust desk for the open agentic web</footer>
+</main>
+</body>
+</html>

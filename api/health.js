@@ -1,2 +1,1 @@
-export default function handler(req,res){res.setHeader('Access-Control-Allow-Origin','*');res.status(200).json({ok:true,service:'agent-preflight',version:'v46',profile:'worldwide-agentic-web-mvp/0.3',agents:8,ts:new Date().toISOString()})}
-
+export default function handler(req,res){res.setHeader('Access-Control-Allow-Origin','*');res.status(200).json({ok:true,service:'agent-preflight',version:'v50',profile:'discover-verify-consent-call-pay',endpoints:{mcp:'/api/mcp',a2a:'/api/a2a',call:'/api/call'},manifest:'/agent-manifest.json',ts:new Date().toISOString()});}

@@ -1,0 +1,10 @@
+# Agent Preflight
+
+Live: https://open-agentic-web-lunox3.vercel.app
+API: /api/health /api/call /api/a2a /api/mcp
+Manifest: /agent-manifest.json
+Payment proof simulated/testnet.
+
+
+
+

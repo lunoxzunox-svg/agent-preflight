@@ -1,1 +1,1 @@
-export default function handler(req,res){res.setHeader('Access-Control-Allow-Origin','*');res.status(200).json({ok:true,service:'agent-preflight',version:'v57',profile:'nsdeploy-agent-network/v1',network:'agent_preflight',front_man:'preflight_concierge',specialists:8,ts:new Date().toISOString()})}
+export default function handler(req,res){res.setHeader('Access-Control-Allow-Origin','*');res.status(200).json({ok:true,service:'agent-preflight',version:'v58',profile:'worldwide-open-agentic-web',agents:8,ts:Date.now()})}
